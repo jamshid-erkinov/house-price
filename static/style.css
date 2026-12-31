@@ -1,0 +1,53 @@
+:root { --night: #14233b; --cream: #fbf4e9; --sand: #f3b27a; --brick: #c2461f; --soft: #6c6a68; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 16px/1.35 "Golos Text", sans-serif; color: var(--night); background: var(--cream); }
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sand); outline-offset: 2px; }
+.map { background: var(--night); color: var(--cream); position: relative; }
+header { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: start; padding: 12px 16px; pointer-events: none; }
+h1 { font: 400 1.3rem/1.15 Prata, serif; max-width: 9em; }
+nav { flex: none; pointer-events: auto; } nav button { padding: 8px 6px; font-size: .78rem; font-weight: 600; opacity: .6; }
+nav button[aria-pressed=true] { opacity: 1; color: var(--sand); }
+canvas { display: block; width: 100%; height: 336px; cursor: crosshair; touch-action: manipulation; }
+canvas:focus-visible { outline-offset: -4px; }
+.scale { position: absolute; left: 16px; bottom: 10px; font-size: .7rem; display: flex; align-items: center; gap: 6px; opacity: .85; }
+.scale i { width: 64px; height: 7px; border-radius: 4px; background: linear-gradient(90deg, #33507c, #c06a54, #ffd9a0); }
+
+main { padding: 12px 16px 22px; max-width: 520px; margin: 0 auto; }
+.answer { text-align: center; }
+#where { color: var(--soft); font-size: .9rem; }
+#price { font: 400 2.7rem/1.1 Prata, serif; color: var(--brick); white-space: nowrap; }
+#price.word { font-size: 1.3rem; white-space: normal; padding: .4em 0; }
+#range { font-size: .88rem; min-height: 1.4em; }
+form { display: grid; gap: 6px; margin-top: 10px; }
+.town { position: relative; }
+.town input { width: 100%; border: 0; border-bottom: 2px solid var(--night); background: none; padding: 7px 2px; font-size: 16px; border-radius: 0; }
+#found { position: absolute; z-index: 2; inset: 100% 0 auto; background: #fff; list-style: none; padding: 0; box-shadow: 0 10px 26px #14233b40; }
+#found button { display: block; width: 100%; text-align: left; padding: 11px 12px; border-bottom: 1px solid #eee3d3; } #found small { color: var(--soft); }
+.two { display: grid; grid-template-columns: 1fr 1fr; margin-top: 4px; }
+.two input { position: absolute; opacity: 0; }
+.two span { display: block; text-align: center; padding: 8px; border: 1.5px solid var(--night); cursor: pointer; }
+.two input:checked + span { background: var(--night); color: var(--cream); } .two input:focus-visible + span { outline: 3px solid var(--sand); }
+.line { display: grid; grid-template-columns: 76px 1fr 72px; align-items: center; gap: 10px; min-height: 34px; }
+.line[hidden] { display: none; }
+.line output { text-align: right; font-weight: 600; white-space: nowrap; }
+.line input { width: 100%; height: 28px; accent-color: var(--brick); }
+footer { margin-top: 10px; font-size: .82rem; color: var(--soft); display: grid; gap: 10px; }
+#more { background: var(--brick); color: #fff; padding: 12px; font-weight: 600; font-size: .95rem; }
+
+dialog { border: 0; padding: 0; margin: auto; width: min(680px, 100%); max-width: 100%; max-height: 94dvh; color: var(--night); background: var(--cream); overflow: auto; }
+dialog::backdrop { background: #14233bc0; }
+dialog > div { padding: 22px 20px 28px; position: relative; line-height: 1.55; }
+.x { position: absolute; right: 6px; top: 6px; width: 46px; height: 46px; font-size: 1.8rem; }
+h2 { font: 400 1.6rem Prata, serif; padding-right: 44px; } h3 { font: 400 1.15rem Prata, serif; color: var(--brick); margin: 20px 0 6px; }
+#notes p + p, #notes table + p { margin-top: 8px; } #notes ul { padding-left: 20px; } #notes li + li { margin-top: 6px; }
+dialog table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+dialog td, dialog th { padding: 6px 6px 6px 0; border-bottom: 1px solid #e6d8c3; text-align: left; font-weight: 400; } dialog td:last-child, dialog th:last-child { text-align: right; padding-right: 0; }
+.by { margin-top: 22px; font-size: .85rem; color: var(--soft); } a { color: var(--brick); }
+@media (min-width: 860px) {
+  body { display: grid; grid-template-columns: 1.25fr 1fr; height: 100vh; }
+  canvas { height: 100vh; } header { padding: 28px 32px; } nav { position: fixed; right: 28px; top: 20px; color: var(--night); } nav button[aria-pressed=true] { color: var(--brick); }
+  h1 { font-size: 2.1rem; } .scale { left: 32px; bottom: 28px; font-size: .85rem; }
+  main { align-self: center; width: 100%; padding: 60px 36px 30px; } #price { font-size: 3.8rem; } form { gap: 14px; margin-top: 26px; } .two span { padding: 11px; } footer { margin-top: 26px; }
+}

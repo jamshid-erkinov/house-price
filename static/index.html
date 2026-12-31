@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home prices in France</title>
+<meta name="theme-color" content="#14233b">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="map">
+  <header><h1 data-t="head"></h1><nav><button data-lang="en">EN</button><button data-lang="ru">RU</button><button data-lang="uz">UZ</button></nav></header>
+  <canvas id="map" tabindex="0" data-aria="map"></canvas>
+  <p class="scale"><span data-t="cheap"></span><i></i><span data-t="dear"></span></p>
+</section>
+<main>
+  <section class="answer" aria-live="polite"><p id="where"></p><p id="price"></p><p id="range"></p></section>
+  <form id="form">
+    <div class="town"><input id="town" type="search" autocomplete="off" data-aria="town"><ul id="found"></ul></div>
+    <div class="two">
+      <label><input type="radio" name="kind" value="0" checked><span data-t="flat"></span></label>
+      <label><input type="radio" name="kind" value="1"><span data-t="house"></span></label>
+    </div>
+    <label class="line"><span data-t="area"></span><input type="range" name="area" min="12" max="250" value="60"><output></output></label>
+    <label class="line"><span data-t="rooms"></span><input type="range" name="rooms" min="1" max="10" value="3"><output></output></label>
+    <label class="line" id="land"><span data-t="land"></span><input type="range" name="land" min="0" max="3000" step="50" value="400"><output></output></label>
+  </form>
+  <footer><p data-t="line"></p><button id="more" data-t="more"></button></footer>
+</main>
+<dialog id="details"><div>
+  <button class="x" data-close data-aria="close">×</button>
+  <h2 data-t="more"></h2>
+  <h3 data-t="similar"></h3><table id="similar"></table>
+  <div id="notes"></div>
+  <p class="by">Jamshid Erkinov · <a href="https://jamshidbek-ml.work/">jamshidbek-ml.work</a></p>
+</div></dialog>
+<script src="text.js"></script><script src="i18n.js"></script><script src="app.js"></script>
+</body>
+</html>
